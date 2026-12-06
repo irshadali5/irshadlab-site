@@ -1,6 +1,11 @@
 name = "irshadlab"
 main = "build/worker/shim.mjs"
 compatibility_date = "2025-01-01"
+workers_dev = false
+
+routes = [
+  { pattern = "irshadlab.org", custom_domain = true }
+]
 
 [build]
 command = "cargo install -q worker-build && worker-build --release"
@@ -8,8 +13,3 @@ command = "cargo install -q worker-build && worker-build --release"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-
-# Uncomment after connecting irshadlab.org in Cloudflare Dashboard:
-# routes = [
-#   { pattern = "irshadlab.org", custom_domain = true }
-# ]
