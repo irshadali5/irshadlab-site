@@ -17,5 +17,4 @@ worker = { version = "0.9", features = ["http"] }
 [profile.release]
 opt-level = "s"
 lto = true
-strip = true
 codegen-units = 1
