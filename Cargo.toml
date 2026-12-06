@@ -1,0 +1,21 @@
+[package]
+name = "irshadlab"
+version = "0.1.0"
+edition = "2021"
+authors = ["Irshad Lab <licensing@irshadlab.org>"]
+description = "Irshad Lab website powered by Axum, Askama, and HTMX on Cloudflare Workers"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+askama = "0.13"
+axum = { version = "0.8", default-features = false }
+tower-service = "0.3"
+worker = { version = "0.9", features = ["http"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+codegen-units = 1
