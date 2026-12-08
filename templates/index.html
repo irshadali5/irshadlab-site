@@ -1,16 +1,15 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <!-- Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Irshad Lab Home">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+      <a href="#top" class="brand">
+        <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
           <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" fill="none" stroke="currentColor" stroke-width="2.2" />
           <circle cx="20" cy="20" r="4" fill="#00e5ff" />
           <path d="M20 3V16M35 11.5L23.5 18M5 11.5L16.5 18M20 37V24" stroke="#8b5cf6" stroke-width="1.8" />
         </svg>
-        <span class="brand-text">IRSHAD<span class="brand-accent">LAB</span></span>
+        <span>IRSHAD<span class="brand-accent">LAB</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
@@ -21,89 +20,75 @@
         <a href="#collaborate">Collaborate</a>
       </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-ghost btn-sm" href="https://github.com/irshadlab" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-          GitHub
-        </a>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
+      <div style="display:flex;align-items:center;gap:0.6rem;">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/irshadlab" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <details class="mobile-nav">
+          <summary>MENU</summary>
+          <div class="mobile-drawer">
+            <a href="#research">Research Pillars</a>
+            <a href="#siar">SIAR Flagship</a>
+            <a href="#architecture">5-Layer Architecture</a>
+            <a href="#publications">Specs &amp; Roadmap</a>
+            <a href="#collaborate">Collaborate</a>
+          </div>
+        </details>
       </div>
-    </div>
-
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#research">Research Pillars</a>
-      <a href="#siar">SIAR Flagship</a>
-      <a href="#architecture">5-Layer Architecture</a>
-      <a href="#publications">Specs &amp; Roadmap</a>
-      <a href="#collaborate">Collaborate</a>
-      <a href="https://github.com/irshadlab" target="_blank" rel="noopener noreferrer">GitHub Organization</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="pulse-dot"></span>
-            <span>INDEPENDENT R&amp;D LABORATORY · IRSHADLAB.ORG</span>
-          </div>
-          <h1>
-            Engineering systems that survive when <span class="gradient-text">infrastructure fails.</span>
-          </h1>
-          <p class="hero-lead">
-            Irshad Lab is an independent research and development lab dedicated to zero-infrastructure communications, cryptographic sovereignty, and delay-tolerant autonomous routing. We build open, specification-driven software from first principles.
-          </p>
+        <div>
+          <div class="eyebrow"><span class="pulse-dot"></span>INDEPENDENT R&amp;D LABORATORY · IRSHADLAB.ORG</div>
+          <h1>Engineering systems that survive when <span class="gradient-text">infrastructure fails.</span></h1>
+          <p class="hero-lead">Irshad Lab is an independent research and development lab dedicated to zero-infrastructure communications, cryptographic sovereignty, and delay-tolerant autonomous routing. We build open, specification-driven software from first principles.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#siar">
-              Explore SIAR Flagship
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/irshadlab" target="_blank" rel="noopener noreferrer">
-              github.com/irshadlab
-            </a>
+            <a class="btn btn-primary" href="#siar">Explore SIAR Flagship →</a>
+            <a class="btn btn-secondary" href="https://github.com/irshadlab" target="_blank" rel="noopener noreferrer">github.com/irshadlab</a>
           </div>
           <div class="hero-meta">
-            <div class="meta-item">
-              <span class="meta-label">Primary Stack</span>
-              <span class="meta-value">Pure Rust · Cross-Platform</span>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">Flagship System</span>
-              <span class="meta-value">SIAR (Developer Preview)</span>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">Governance</span>
-              <span class="meta-value">Formal Spec Corpus</span>
-            </div>
+            <div><span class="meta-label">Primary Stack</span><span class="meta-value">Pure Rust · Cross-Platform</span></div>
+            <div><span class="meta-label">Flagship System</span><span class="meta-value">SIAR (Developer Preview)</span></div>
+            <div><span class="meta-label">Governance</span><span class="meta-value">Formal Spec Corpus</span></div>
           </div>
         </div>
 
-        <div class="hero-visual" aria-label="Autonomous Mesh and DTN Routing Simulation">
-          <div class="visual-frame">
-            <div class="visual-header">
-              <span class="mono-tag">TOPOLOGY // ZERO-INFRASTRUCTURE MESH</span>
-              <span class="status-pill">DTN ACTIVE</span>
-            </div>
-            <canvas id="meshCanvas" width="520" height="380"></canvas>
-            <div class="visual-legend">
-              <span><i class="dot dot-cyan"></i> Autonomous Node</span>
-              <span><i class="dot dot-violet"></i> Store-Carry-Forward Mule</span>
-              <span><i class="dot dot-line"></i> BLE / Wi-Fi Direct / QUIC</span>
-            </div>
+        <div class="visual-frame" aria-label="Autonomous Mesh and DTN Routing Topology">
+          <div class="visual-header">
+            <span class="mono-tag">TOPOLOGY // ZERO-INFRASTRUCTURE MESH</span>
+            <span class="status-pill">DTN ACTIVE</span>
+          </div>
+          <svg class="mesh-svg" viewBox="0 0 520 360" role="img" aria-label="Autonomous DTN mesh topology">
+            <line class="mesh-link" x1="90" y1="100" x2="210" y2="70" />
+            <line class="mesh-link" x1="210" y1="70" x2="355" y2="100" />
+            <line class="mesh-link" x1="355" y1="100" x2="435" y2="195" />
+            <line class="mesh-link" x1="435" y1="195" x2="310" y2="275" />
+            <line class="mesh-link" x1="310" y1="275" x2="165" y2="285" />
+            <line class="mesh-link" x1="165" y1="285" x2="80" y2="215" />
+            <line class="mesh-link" x1="80" y1="215" x2="90" y2="100" />
+            <line class="mesh-link" x1="255" y1="180" x2="210" y2="70" />
+            <line class="mesh-link" x1="255" y1="180" x2="355" y2="100" />
+            <line class="mesh-link" x1="255" y1="180" x2="310" y2="275" />
+            <line class="mesh-link" x1="255" y1="180" x2="80" y2="215" />
+            <circle cx="90" cy="100" r="5" fill="#00e5ff" /><circle cx="90" cy="100" r="11" fill="none" stroke="rgba(0,229,255,0.28)" />
+            <circle cx="210" cy="70" r="6.5" fill="#8b5cf6" /><circle cx="210" cy="70" r="13" fill="none" stroke="rgba(139,92,246,0.32)" />
+            <circle cx="355" cy="100" r="5" fill="#00e5ff" /><circle cx="355" cy="100" r="11" fill="none" stroke="rgba(0,229,255,0.28)" />
+            <circle cx="435" cy="195" r="5" fill="#00e5ff" /><circle cx="435" cy="195" r="11" fill="none" stroke="rgba(0,229,255,0.28)" />
+            <circle cx="310" cy="275" r="6.5" fill="#8b5cf6" /><circle cx="310" cy="275" r="13" fill="none" stroke="rgba(139,92,246,0.32)" />
+            <circle cx="165" cy="285" r="5" fill="#00e5ff" /><circle cx="165" cy="285" r="11" fill="none" stroke="rgba(0,229,255,0.28)" />
+            <circle cx="80" cy="215" r="5" fill="#00e5ff" /><circle cx="80" cy="215" r="11" fill="none" stroke="rgba(0,229,255,0.28)" />
+            <circle cx="255" cy="180" r="5.5" fill="#00e5ff" /><circle cx="255" cy="180" r="12" fill="none" stroke="rgba(0,229,255,0.3)" />
+          </svg>
+          <div class="visual-legend">
+            <span><i class="dot dot-cyan"></i> Autonomous Node</span>
+            <span><i class="dot dot-violet"></i> Store-Carry-Forward Mule</span>
+            <span><i class="dot dot-line"></i> BLE / Wi-Fi Direct / QUIC</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Research Pillars -->
     <section id="research" class="section">
       <div class="container">
         <div class="section-head">
@@ -111,93 +96,50 @@
           <h2>Core Research &amp; Development Pillars</h2>
           <p>Traditional networked software assumes always-on servers, DNS, and continuous backhaul. Our lab inverts those assumptions to design resilient systems for disconnected, censored, and disaster-affected environments.</p>
         </div>
-
-        <div class="pillars-grid">
-          <article class="card pillar-card">
-            <div class="card-icon">01</div>
-            <h3>Zero-Infrastructure Networking</h3>
-            <p>Opportunistic dissemination over heterogeneous radios—BLE, Wi-Fi Direct, Wi-Fi Aware, Bluetooth Classic, LAN, and QUIC—backed by transport-neutral Delay-Tolerant Networking (DTN) bundles.</p>
+        <div class="grid-2">
+          {% for p in pillars %}
+          <article class="card">
+            <div class="card-icon">{{ p.num }}</div>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.body }}</p>
           </article>
-
-          <article class="card pillar-card">
-            <div class="card-icon">02</div>
-            <h3>Cryptographic Sovereignty</h3>
-            <p>Account identities rooted in local Ed25519 signing keys rather than phone numbers or central registries. End-to-end encryption via RFC 9420 MLS, FROST threshold DKG, and post-quantum ML-DSA readiness.</p>
-          </article>
-
-          <article class="card pillar-card">
-            <div class="card-icon">03</div>
-            <h3>Specification-Driven Engineering</h3>
-            <p>Every subsystem is governed by immutable architectural invariants in a formal specification corpus (<code>sys-arch</code> and <code>ui-ux</code>), separating transport mechanics from application intent.</p>
-          </article>
-
-          <article class="card pillar-card">
-            <div class="card-icon">04</div>
-            <h3>Unified Memory-Safe Core</h3>
-            <p>A single pure-Rust workspace powering headless Linux daemons, solar-powered emergency repeaters, native desktop shells, CLI tools, and Android mobile clients without duplicating protocol logic.</p>
-          </article>
+          {% endfor %}
         </div>
       </div>
     </section>
 
-    <!-- Flagship Project: SIAR -->
     <section id="siar" class="section section-alt">
       <div class="container">
         <div class="siar-banner">
           <div class="siar-intro">
             <span class="section-kicker">02 // FLAGSHIP RESEARCH PROJECT</span>
             <h2>SIAR — Survivable Identity &amp; Autonomous Routing</h2>
-            <p>
-              SIAR is Irshad Lab’s flagship offline-first communication and autonomous routing platform. Applications express intent and constraints; the platform selects paths, manages retries, falls back to DTN store-carry-forward mules, and re-establishes sessions automatically.
-            </p>
+            <p>SIAR is Irshad Lab’s flagship offline-first communication and autonomous routing platform. Applications express intent and constraints; the platform selects paths, manages retries, falls back to DTN store-carry-forward mules, and re-establishes sessions automatically.</p>
             <div class="siar-links">
-              <a class="btn btn-primary" href="https://github.com/irshadlab/siar" target="_blank" rel="noopener noreferrer">
-                View on GitHub
-              </a>
-              <a class="btn btn-secondary" href="https://siar.irshadlab.org/" target="_blank" rel="noopener noreferrer">
-                siar.irshadlab.org
-              </a>
+              <a class="btn btn-primary" href="https://github.com/irshadlab/siar" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              <a class="btn btn-secondary" href="https://siar.irshadlab.org/" target="_blank" rel="noopener noreferrer">siar.irshadlab.org</a>
             </div>
           </div>
-
-          <div class="stats-grid">
+          <div class="grid-2">
+            {% for s in stats %}
             <div class="stat-box">
-              <span class="stat-num">50</span>
-              <span class="stat-label">Domain Crates</span>
+              <span class="stat-num">{{ s.value }}</span>
+              <span class="stat-label">{{ s.label }}</span>
             </div>
-            <div class="stat-box">
-              <span class="stat-num">6</span>
-              <span class="stat-label">Target Applications</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-num">5</span>
-              <span class="stat-label">Decoupled Layers</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-num">50</span>
-              <span class="stat-label">Wiki Chapters</span>
-            </div>
+            {% endfor %}
           </div>
         </div>
-
-        <div class="invariants-strip">
+        <div class="grid-3">
+          {% for inv in invariants %}
           <div class="invariant">
-            <span class="mono-key">INVARIANT // 01</span>
-            <p>Feature code never implements transport selection; the daemon owns durable state and path policy.</p>
+            <span class="mono-key">{{ inv.id }}</span>
+            <p>{{ inv.text }}</p>
           </div>
-          <div class="invariant">
-            <span class="mono-key">INVARIANT // 02</span>
-            <p>A person is an account, not a device—routing addresses cryptographic accounts across multi-device certs.</p>
-          </div>
-          <div class="invariant">
-            <span class="mono-key">INVARIANT // 03</span>
-            <p>Transport security protects the hop; application E2EE protects the conversation regardless of path.</p>
-          </div>
+          {% endfor %}
         </div>
       </div>
     </section>
 
-    <!-- 5-Layer Architecture Explorer (HTMX) -->
     <section id="architecture" class="section">
       <div class="container">
         <div class="section-head">
@@ -205,32 +147,10 @@
           <h2>Five-Layer Decoupled Architecture</h2>
           <p>Inspect how SIAR isolates raw physical radio drivers from high-level services and cross-platform user interfaces.</p>
         </div>
-
-        <div class="arch-explorer">
-          <div class="arch-tabs" role="tablist" aria-label="SIAR Architectural Layers">
-            {% for item in layers %}
-            <button
-              class="arch-tab{% if loop.first %} active{% endif %}"
-              role="tab"
-              aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
-              hx-get="/layers/{{ item.id }}"
-              hx-target="#archPanel"
-              hx-swap="innerHTML"
-            >
-              <span class="layer-num">L{{ item.id }}</span>
-              <span class="layer-name">{{ item.short }}</span>
-            </button>
-            {% endfor %}
-          </div>
-
-          <div class="arch-panel" id="archPanel" role="tabpanel">
-            {% include "partials/layer_panel.html" %}
-          </div>
-        </div>
+        {% include "partials/arch_explorer.html" %}
       </div>
     </section>
 
-    <!-- Specs, Licensing & Roadmap -->
     <section id="publications" class="section section-alt">
       <div class="container">
         <div class="section-head">
@@ -238,65 +158,38 @@
           <h2>Specifications, Transparency &amp; Licensing</h2>
           <p>Irshad Lab operates with strict engineering honesty: documenting threat models, known limits, and dual-tier open-source licensing.</p>
         </div>
-
-        <div class="two-col-grid">
+        <div class="grid-2">
           <div class="card">
             <h3>Technical Documentation &amp; Roadmap</h3>
             <ul class="clean-list">
-              <li>
-                <strong>Formal Spec Corpus (<code>sys-arch</code> &amp; <code>ui-ux</code>)</strong>
-                <span>Normative specifications governing every crate boundary, state machine, and protocol extension.</span>
-              </li>
-              <li>
-                <strong>50-Chapter Technical Wiki</strong>
-                <span>Comprehensive documentation covering node operations, DTN forwarding, fuzzing, and empirical telemetry.</span>
-              </li>
-              <li>
-                <strong>Phased Anonymity Roadmap</strong>
-                <span>2026: Technical Hardening &amp; Developer Preview → 2027+: Nym Mixnet anonymity transport plane integration.</span>
-              </li>
+              <li><strong>Formal Spec Corpus (<code>sys-arch</code> &amp; <code>ui-ux</code>)</strong><span>Normative specifications governing every crate boundary, state machine, and protocol extension.</span></li>
+              <li><strong>50-Chapter Technical Wiki</strong><span>Comprehensive documentation covering node operations, DTN forwarding, fuzzing, and empirical telemetry.</span></li>
+              <li><strong>Phased Anonymity Roadmap</strong><span>2026: Technical Hardening &amp; Developer Preview → 2027+: Nym Mixnet anonymity transport plane integration.</span></li>
             </ul>
           </div>
-
           <div class="card">
             <h3>Dual-Tier Open-Source Model</h3>
             <ul class="clean-list">
-              <li>
-                <strong>Core Headless Crates (<code>crates/*</code>) — MIT OR Apache-2.0</strong>
-                <span>Permissive open source for protocol, transport, routing, storage, and cryptographic engines.</span>
-              </li>
-              <li>
-                <strong>Applications &amp; UI Crates (<code>apps/*</code>, <code>siar-ui-*</code>) — GNU AGPLv3</strong>
-                <span>100% free to inspect, build, and self-host with copyleft protection on network/UI modifications.</span>
-              </li>
-              <li>
-                <strong>Commercial Exemption (<code>SIAR-CEEL-1.0</code>)</strong>
-                <span>Enterprise white-labeling and proprietary embedding available via <code>licensing@irshadlab.org</code>.</span>
-              </li>
+              <li><strong>Core Headless Crates (<code>crates/*</code>) — MIT OR Apache-2.0</strong><span>Permissive open source for protocol, transport, routing, storage, and cryptographic engines.</span></li>
+              <li><strong>Applications &amp; UI Crates (<code>apps/*</code>, <code>siar-ui-*</code>) — GNU AGPLv3</strong><span>100% free to inspect, build, and self-host with copyleft protection on network/UI modifications.</span></li>
+              <li><strong>Commercial Exemption (<code>SIAR-CEEL-1.0</code>)</strong><span>Enterprise white-labeling and proprietary embedding available via <code>licensing@irshadlab.org</code>.</span></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Collaborate / Contact -->
     <section id="collaborate" class="section">
       <div class="container">
         <div class="cta-box">
           <div class="cta-content">
             <span class="section-kicker">05 // COLLABORATE WITH IRSHAD LAB</span>
             <h2>Open to Researchers, Rust Engineers &amp; Field Partners</h2>
-            <p>
-              Irshad Lab is an independent, self-funded R&amp;D lab. Whether you want to contribute to SIAR's Rust crates, review our cryptographic specifications, test solar emergency nodes, or inquire about commercial licensing, reach out directly.
-            </p>
+            <p>Irshad Lab is an independent, self-funded R&amp;D lab. Whether you want to contribute to SIAR's Rust crates, review our cryptographic specifications, test solar emergency nodes, or inquire about commercial licensing, reach out directly.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="https://github.com/irshadlab/siar" target="_blank" rel="noopener noreferrer">
-              Contribute on GitHub
-            </a>
-            <a class="btn btn-secondary" href="mailto:licensing@irshadlab.org">
-              licensing@irshadlab.org
-            </a>
+            <a class="btn btn-primary" href="https://github.com/irshadlab/siar" target="_blank" rel="noopener noreferrer">Contribute on GitHub</a>
+            <a class="btn btn-secondary" href="mailto:licensing@irshadlab.org">licensing@irshadlab.org</a>
           </div>
         </div>
       </div>
@@ -306,8 +199,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <span class="brand-text">IRSHAD<span class="brand-accent">LAB</span></span>
-        <p>Independent Research &amp; Development Lab · <code>irshadlab.org</code> · Axum + Askama + HTMX on Cloudflare Workers</p>
+        <span>IRSHAD<span class="brand-accent">LAB</span></span>
+        <p>Independent Research &amp; Development Lab · <code>irshadlab.org</code> · Axum + Askama + HTMX</p>
       </div>
       <div class="footer-links">
         <a href="https://github.com/irshadlab" target="_blank" rel="noopener noreferrer">GitHub Org</a>

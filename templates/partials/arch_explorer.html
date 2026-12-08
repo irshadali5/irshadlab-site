@@ -1,0 +1,28 @@
+<div class="arch-explorer" id="archExplorer">
+  <div class="arch-tabs" role="tablist" aria-label="SIAR Architectural Layers">
+    {% for item in layers %}
+    <button
+      class="arch-tab{% if item.id == layer.id %} active{% endif %}"
+      role="tab"
+      aria-selected="{% if item.id == layer.id %}true{% else %}false{% endif %}"
+      hx-get="/layers/{{ item.id }}"
+      hx-target="#archExplorer"
+      hx-swap="outerHTML"
+    >
+      <span class="layer-num">L{{ item.id }}</span>
+      <span class="layer-name">{{ item.short }}</span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <div class="arch-panel" role="tabpanel">
+    <span class="mono-tag">{{ layer.tag }}</span>
+    <h3>{{ layer.title }}</h3>
+    <p class="panel-desc">{{ layer.desc }}</p>
+    <div class="crate-list">
+      {% for pkg in layer.crates %}
+      <span class="crate-pill">{{ pkg }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</div>

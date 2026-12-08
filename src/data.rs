@@ -8,6 +8,70 @@ pub struct Layer {
     pub crates: &'static [&'static str],
 }
 
+#[derive(Clone, Copy)]
+pub struct Pillar {
+    pub num: &'static str,
+    pub title: &'static str,
+    pub body: &'static str,
+}
+
+#[derive(Clone, Copy)]
+pub struct Stat {
+    pub value: &'static str,
+    pub label: &'static str,
+}
+
+#[derive(Clone, Copy)]
+pub struct Invariant {
+    pub id: &'static str,
+    pub text: &'static str,
+}
+
+pub const PILLARS: &[Pillar] = &[
+    Pillar {
+        num: "01",
+        title: "Zero-Infrastructure Networking",
+        body: "Opportunistic dissemination over heterogeneous radios—BLE, Wi-Fi Direct, Wi-Fi Aware, Bluetooth Classic, LAN, and QUIC—backed by transport-neutral Delay-Tolerant Networking (DTN) bundles.",
+    },
+    Pillar {
+        num: "02",
+        title: "Cryptographic Sovereignty",
+        body: "Account identities rooted in local Ed25519 signing keys rather than phone numbers or central registries. End-to-end encryption via RFC 9420 MLS, FROST threshold DKG, and post-quantum ML-DSA readiness.",
+    },
+    Pillar {
+        num: "03",
+        title: "Specification-Driven Engineering",
+        body: "Every subsystem is governed by immutable architectural invariants in a formal specification corpus (sys-arch and ui-ux), separating transport mechanics from application intent.",
+    },
+    Pillar {
+        num: "04",
+        title: "Unified Memory-Safe Core",
+        body: "A single pure-Rust workspace powering headless Linux daemons, solar-powered emergency repeaters, native desktop shells, CLI tools, and Android mobile clients without duplicating protocol logic.",
+    },
+];
+
+pub const STATS: &[Stat] = &[
+    Stat { value: "50", label: "Domain Crates" },
+    Stat { value: "6", label: "Target Applications" },
+    Stat { value: "5", label: "Decoupled Layers" },
+    Stat { value: "50", label: "Wiki Chapters" },
+];
+
+pub const INVARIANTS: &[Invariant] = &[
+    Invariant {
+        id: "INVARIANT // 01",
+        text: "Feature code never implements transport selection; the daemon owns durable state and path policy.",
+    },
+    Invariant {
+        id: "INVARIANT // 02",
+        text: "A person is an account, not a device—routing addresses cryptographic accounts across multi-device certs.",
+    },
+    Invariant {
+        id: "INVARIANT // 03",
+        text: "Transport security protects the hop; application E2EE protects the conversation regardless of path.",
+    },
+];
+
 pub const LAYERS: &[Layer] = &[
     Layer {
         id: 5,

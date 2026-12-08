@@ -1,4 +1,4 @@
-mod layers;
+mod data;
 
 use askama::Template;
 use axum::{
@@ -8,7 +8,7 @@ use axum::{
     routing::get,
     Router,
 };
-use layers::{find_layer, Layer, LAYERS};
+use data::{find_layer, Invariant, Layer, Pillar, Stat, INVARIANTS, LAYERS, PILLARS, STATS};
 use tower_service::Service;
 use worker::{event, Context, Env, HttpRequest, Result};
 
@@ -33,13 +33,17 @@ where
 #[derive(Template)]
 #[template(path = "index.html")]
 struct IndexTemplate {
+    pillars: &'static [Pillar],
+    stats: &'static [Stat],
+    invariants: &'static [Invariant],
     layers: &'static [Layer],
     layer: &'static Layer,
 }
 
 #[derive(Template)]
-#[template(path = "partials/layer_panel.html")]
-struct LayerPanelTemplate {
+#[template(path = "partials/arch_explorer.html")]
+struct ArchExplorerTemplate {
+    layers: &'static [Layer],
     layer: &'static Layer,
 }
 
@@ -49,6 +53,9 @@ struct NotFoundTemplate;
 
 async fn index_handler() -> impl IntoResponse {
     HtmlTemplate(IndexTemplate {
+        pillars: PILLARS,
+        stats: STATS,
+        invariants: INVARIANTS,
         layers: LAYERS,
         layer: &LAYERS[0],
     })
@@ -56,7 +63,11 @@ async fn index_handler() -> impl IntoResponse {
 
 async fn layer_partial_handler(Path(id): Path<u8>) -> impl IntoResponse {
     match find_layer(id) {
-        Some(layer) => HtmlTemplate(LayerPanelTemplate { layer }).into_response(),
+        Some(layer) => HtmlTemplate(ArchExplorerTemplate {
+            layers: LAYERS,
+            layer,
+        })
+        .into_response(),
         None => (StatusCode::NOT_FOUND, "Layer not found").into_response(),
     }
 }
